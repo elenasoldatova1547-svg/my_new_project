@@ -1,0 +1,32 @@
+## 1 Задание
+from datetime import datetime
+
+dates = {
+    "The Moscow Times": datetime.strptime("Wednesday, October 2, 2002", "%A, %B %d, %Y" ),
+    "The Guardian":    datetime.strptime("Friday, 11.10.13", "%A, %d.%m.%y"),
+    "Daily News":      datetime.strptime("Thursday, 18 August 1977", "%A, %d %B %Y"),
+}
+for name, dt in dates.items():
+    print(f'{name}: {dt}')
+
+## 2 Задание
+from datetime import date, datetime, timedelta
+
+
+def date_range(start_date: str, end_date: str) -> list:
+    try:
+        start = datetime.strptime(start_date, "%Y-%m-%d").date()
+        end   = datetime.strptime(end_date,   "%Y-%m-%d").date()
+    except ValueError:
+        return []
+
+    if start > end:
+        return []
+
+    result = []
+    current = start
+    while current <= end:
+        result.append(current)
+        current += timedelta(days=1)
+
+    return result
